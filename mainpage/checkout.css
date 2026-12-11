@@ -1,0 +1,79 @@
+.checkout-wrapper {
+    max-width: 1200px;
+    margin: 40px auto 0px auto;
+    padding-bottom: 30px;
+    display: grid;
+    grid-template-columns: 2fr 1.5fr;
+    gap: 40px;
+}
+
+.billing-section, .order-summary-section {
+    background: rgba(255,255,255,0.9);
+    border-radius: 18px;
+    padding: 25px 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+.billing-section h2,
+.order-summary-section h2 {
+    color: #3994aa;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 90%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #d3d3d3;
+    font-size: 14px;
+}
+
+.order-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.order-table th,
+.order-table td {
+    text-align: left;
+    padding: 10px 1px;
+    font-size: 14px;
+}
+
+.order-table tfoot th {
+    text-align: left;
+}
+
+.payment-box {
+    background: rgb(3 32 51 / 5%);
+    border-radius: 12px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+}
+
+.place-order-btn {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 999px;
+    background-color: #3d7f8f;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+.place-order-btn:hover {
+    filter: brightness(0.95);
+}

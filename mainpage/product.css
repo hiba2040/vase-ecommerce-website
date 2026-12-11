@@ -1,0 +1,295 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Playfair Display", serif;
+}
+
+/* خلفية الورق الناعمة */
+#bg-wrap {
+    background-image: url("imag/back.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* ====== لياوت صفحة المنتج ====== */
+
+.product-page {
+    max-width: 1200px;
+    margin: 60px auto 85px; /* بالنص + مسافة فوق وتحت */
+    padding: 0 40px;
+    display: flex;
+    gap: 50px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* اليسار: الصور */
+.product-gallery {
+    display: flex;
+    gap: 40px;
+    flex: 0.56;
+}
+
+.thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.thumbs img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.thumbs img:hover {
+    border-color: rgb(57 136 153 / 85%);
+}
+
+.main-image img {
+    width: 420px;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+/* اليمين: التفاصيل */
+.product-details {
+    flex: 1;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.product-details h1 {
+    font-size: 2.2rem;
+    margin-bottom: 5px;
+}
+
+.product-details .price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: rgba(37, 47, 51, 0.85);
+    margin-bottom: 10px;
+}
+
+/* بلوكات منفصلة زي الموقع المرجع */
+.detail-section {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 15px;
+    margin-top: 10px;
+}
+
+.short-desc {
+    margin-bottom: 5px;
+    max-width: 380px;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+.field-label {
+    display: inline-block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* الكمية */
+.quantity-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 5px;
+}
+
+.qty-controls {
+    display: flex;
+    align-items: center;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.qty-btn {
+    border: none;
+    background: #eee;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.qty-btn:hover {
+    background: #ddd;
+}
+
+/* input الكمية */
+#qty-input {
+    width: 50px;
+    border: none;
+    text-align: center;
+    padding: 6px;
+    outline: none;
+
+    -moz-appearance: textfield;
+    direction: ltr;
+    font-family: Arial, sans-serif;
+}
+
+/* إخفاء الأسهم في كروم */
+#qty-input::-webkit-inner-spin-button,
+#qty-input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.total {
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+
+.actions-row {
+    margin-top: 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 20px;
+
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* زر المفضلة */
+.fav-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: rgb(57 136 153 / 85%);
+    transition: 0.3s;
+}
+.fav-btn.active {
+    color: rgb(57 136 153 / 85%);
+}
+
+/* زر إضافة للسلة */
+.primary-btn {
+    flex: 1;
+    background-color: rgb(57 136 153 / 85%);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background-color: #034e7a;
+}
+
+.related-section {
+    width: 100%;
+    margin-top: 0;
+    padding-bottom: 50px;
+}
+
+.related-section h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-family: "Playfair Display", serif;
+    font-size: 2.4rem;
+    font-style: italic;
+    color: rgb(57 136 153 / 85%);
+}
+.reviews-section{
+    margin-top: 40px;
+
+    margin-left: 10px;
+    margin-right: 10px;
+    padding-top: 25px;
+    border-top: 1px solid rgba(0,0,0,.08);
+}
+
+.reviews-head{
+    display:flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.reviews-summary{
+    display:flex;
+    gap:8px;
+    align-items:center;
+    opacity:.85;
+}
+
+
+.reviews-login {
+    margin-top: 12px;
+    padding: 14px;
+    border: 1px solid rgb(57 136 153 / 85%);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 60%);
+}
+.star-row{
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.star{
+    border: none;
+    background: transparent;
+    font-size: 22px;
+    cursor: pointer;
+    opacity: .3;
+    padding: 0;
+}
+
+.star.active{ opacity: 1; }
+
+.star-hint{ margin-left: 10px; opacity: .7; }
+
+
+
+.review-actions{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top: 10px;
+}
+
+
+#formNote{ opacity: .8; }
+
+.reviews-list{
+    margin-top: 16px;
+    display:flex;
+    flex-direction: column;
+    gap:10px;
+}
+
+.review-card{
+    border: 1px solid rgba(0,0,0,.08);
+    border-radius: 14px;
+    padding: 12px 14px;
+    background: rgba(255,255,255,.8);
+}
+
+.review-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 10px;
+}
+
+.review-user{ font-weight: 600; }
+.review-date{ opacity:.65; font-size: 12px; }
+
+.review-text{ margin-top: 8px; opacity:.9; }

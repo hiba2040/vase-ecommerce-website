@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="contactUs_page.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Vase | Contact Us</title>
+</head>
+
+<body>
+
+
+<div id="loading-screen">
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
+<div id="main-content">
+<div id="bg-wrap">
+    <div id="site-header"></div>
+
+
+
+    <section class="vase-section">
+        <div class="letters-container">
+
+            <div class="letter-card" style="background-image:url('imag/8.jpg');">
+                <span class="outline-letter">V</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/10.jpg');">
+                <span class="outline-letter">A</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/12.jpg');">
+                <span class="outline-letter">S</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/WhatsApp Image 2025-12-01 at 19.44.55_d4609590.jpg');">
+                <span class="outline-letter">E</span>
+            </div>
+
+        </div>
+    </section>
+    <section class="contact-row">
+        <div class="contact-card">
+            <h2>Get in Touch</h2>
+            <p>
+                Have questions about our home decor products? We're here to help! Reach out to us through any of the methods below.
+            </p>
+            <ul>
+                <li><i class="fas fa-map-marker-alt"></i> Address: 123 Decor Street, Home City, HC 12345</li>
+                <li><i class="fas fa-phone"></i> Phone: +1 (123) 456-7890</li>
+                <li><i class="fas fa-envelope"></i> Email: info@vase.com</li>
+                <li><i class="fas fa-clock"></i> Hours: Mon-Fri 9AM-6PM</li>
+            </ul>
+        </div>
+
+        <div class="contact-card">
+            <h2>Send Us a Message</h2>
+            <form action="#" method="post">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+
+        <div class="contact-card">
+            <h2>Follow Us</h2>
+            <p>Stay connected for the latest updates on new arrivals and home decor tips.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-pinterest"></i></a>
+            </div>
+        </div>
+    </section>
+    <div id="site-footer"></div>
+</div>
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+
+    <script src="shop-common.js"></script>
+    <script src="render.js"></script>
+    <script src="api-products.js"></script>
+    <script src="search.js"></script>
+
+    <script src="footer.js"></script>
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                const loader = document.getElementById("loading-screen");
+                loader.classList.add("slide-down");
+                setTimeout(() => {
+                    loader.style.display = "none";
+                    document.getElementById("main-content").style.display = "block";
+
+                    // Start animation for contact cards
+                    document.body.classList.add("start-contact-anim");
+                }, 1000);
+            }, 1500);
+        });
+    </script>
+</div>
+</body>
+</html>

@@ -1,0 +1,596 @@
+/* خلفية وارتفاع الصفحة */
+.shop-page #bg-wrap {
+    min-height: 100vh;
+}
+
+/* سكشن الشوب الأساسي */
+.shop-products {
+    padding: -1px 0 80px;
+}
+
+/* عنوان الصفحة (Shop / Couches / Bath ...) */
+.shop-products h2 {
+    text-align: center;
+    margin-bottom: 35px;
+
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 2.4rem;
+    color: rgb(57 136 153 / 85%);
+}
+
+/* الشبكة اللي جوّا الشوب */
+.shop-page .products-grid {
+    max-width: 1200px;
+    margin: 0 auto 20px;
+    gap: 30px;
+}
+
+/* لو حبيتي رسالة "No products" تكون بالنص */
+.shop-page .products-grid p {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+/* ===== SHOP BAR ===== */
+.shop-bar{
+    max-width:1200px;
+    margin: 0 auto 20px;
+    padding: 12px 18px;
+    background: rgba(255,255,255,0.75);
+    border: 1px solid rgba(0,0,0,0.08);
+    border-radius: 14px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 12px;
+}
+
+.shop-bar-left{
+    font-size: 14px;
+    color:#666;
+}
+
+.shop-bar-right{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+}
+
+.sort-select{
+    border: 1px solid rgba(0,0,0,0.15);
+    border-radius: 10px;
+    padding: 10px 12px;
+    outline:none;
+    background:#fff;
+    font-size: 14px;
+    color:#444;
+}
+
+.view-btn-icon{
+    border: 1px solid rgba(0,0,0,0.15);
+    background:#fff;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 16px;
+    color: rgb(57 136 153 / 85%);
+    transition: 0.2s;
+}
+
+.view-btn-icon:hover{
+    transform: translateY(-1px);
+}
+
+.view-btn-icon.active{
+    background: rgb(57 136 153 / 85%);
+    color:#fff;
+    border-color: transparent;
+}
+
+
+.products-grid.list-view{
+    display:flex !important;
+    flex-direction:column;
+    gap: 18px;
+    max-width: 900px;
+}
+
+.products-grid.list-view .product{
+    max-width: 100%;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.products-grid.list-view .image-container,
+.products-grid.list-view .product img{
+    width: 320px;
+    height: 220px;
+}
+
+.products-grid.list-view .product h3,
+.products-grid.list-view .product p{
+    text-align: left;
+    padding-left: 18px;
+    padding-right: 18px;
+}
+.products-grid.list-view .add-to-cart{
+    width: auto;
+    margin: 12px 18px 18px;
+    border-radius: 10px;
+}
+/* ===== SHOP TOOLBAR ===== */
+.shop-toolbar {
+    width: min(1200px, 92%);
+    margin: 30px auto 20px;
+    background: rgb(57 136 153 / 75%);
+    border-radius: 18px;
+    /* border: 2px solid rgb(57 136 153 / 37%); */
+    /* box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12); */
+    padding: 16px 18px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;}
+.toolbar-left{
+    display:flex;
+    flex-direction: column;
+    flex: 1;
+    align-items:center;
+    gap:16px;
+}
+
+.toolbar-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-top: 9px;
+
+}
+
+#sortSelect{
+    padding: 10px 14px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    background: #fff;
+}
+
+/* view icons buttons */
+.view-btn-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    background: #fff;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.view-btn-icon i{ color: rgb(57 136 153 / 85%); }
+
+/* ===== PRICE FILTER (left) ===== */
+
+/* ===== SHOP TOOLBAR ===== */
+
+
+/* left block */
+.toolbar-left{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.price-inline{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.price-label{
+    font-family: "Playfair Display", serif;
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #ffffff;
+    min-width: 70px;
+}
+.price-range-row{
+     display: flex;
+     align-items: center;
+     gap: 16px;
+     padding: 12px 16px;
+     border-radius: 16px;
+ }
+
+/* السلايدر */
+.range-sliders{
+    position: relative;
+    width: 200px;
+    height: 18px;          /* مهم */
+}
+
+    .range-sliders::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 4px;
+
+        border-radius: 10px;
+        transform: translateY(-50%);
+    }
+    /* الجزء الملوّن */
+    .range-fill {
+        position: absolute;
+        top: 50%;
+        height: 4px;
+        background:#b2004fe6;
+        border-radius: 10px;
+        transform: translateY(-50%);
+        z-index: 1;
+    }
+
+
+    .range-sliders input[type="range"]{
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 100%;
+    appearance: none;
+    height: 4px;
+    background: #ffffff57;
+    border-radius: 999px;
+    margin: 0;             /* مهم */
+    padding: 0;
+    pointer-events: none;
+        appearance: none;
+        z-index: 2;
+}
+
+.range-sliders input[type="range"]::-webkit-slider-thumb{
+    appearance: none;
+    pointer-events: auto;
+
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    position: relative;
+    border-radius: 50%;
+    background: rgb(57 136 153 / 85%);
+    border: 2px solid #fff;
+}
+    #minRange { z-index: 3; }
+    #maxRange { z-index: 4; }
+
+.range-values{
+    font-size: 15px;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.range-filter-btn{
+    background: #ffffffd9;
+    color: rgb(57 136 153);
+    font-size: 93%;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.range-filter-btn:hover{
+    background: rgb(244, 248, 251);
+    transform: translateY(-1px);
+    color: rgb(57 136 153);
+}
+/* active filters area */
+.active-filters{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.clear-filters{
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    color: rgb(57 136 153);
+}
+
+.filter-chip{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1px solid #e7e7e7;
+    border-radius: 10px;
+    padding: 10px 14px;
+    color: rgb(57 136 153)
+}
+
+.filter-chip .chip-x{
+    cursor: pointer;
+    font-size: 18px;
+    line-height: 1;
+    padding: 0 6px;
+}
+
+/* right side */
+.toolbar-right{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+}
+
+.sort-select{
+    border: 2px solid #ffffff6e;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgb(57 136 153 / 75%);;
+    min-width: 220px;
+    outline: none;
+    font-size: 98%;
+    color: #ffffffc4;
+}
+
+.view-btn-icon{
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    border: 2px solid #ffffff6e;
+    background: rgb(0 0 0 / 0%);
+    cursor: pointer;
+    color: #ffffffd4;
+    font-size: 32px;
+}
+
+    @media (max-width: 900px){
+        .shop-toolbar{
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px; /* نفس فكرتك بس ما بأثر على القياسات الأساسية */
+        }
+
+        .toolbar-left{
+            width: 100%;
+            align-items: flex-start; /* عشان ما تتزحلق */
+        }
+
+        .toolbar-right{
+            width: 100%;
+            justify-content: flex-end;
+            flex-wrap: wrap;     /* مهم عشان ما يختفوا */
+            gap: 12px;
+            margin-top: 0;
+        }
+
+        .sort-select{
+            min-width: 220px;   /* نفس اللي عندك */
+        }
+    }
+
+    /* 3) موبايل: نخلي الرينج + النص + زر الفلتر يلفّوا بشكل مرتب */
+    @media (max-width: 520px){
+        .price-inline{
+            width: 100%;
+            align-items: flex-start;
+        }
+
+        .price-range-row{
+            width: 100%;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .range-values{
+            width: auto;
+        }
+
+        .range-filter-btn{
+            width: auto; /* ما بغير قياسك - بس ما بخليه يختفي */
+        }
+    }
+/* ============ LIST VIEW (LIKE IMAGE) ============ */
+.products-grid.list-view{
+    display:flex !important;
+    flex-direction:column;
+    gap: 22px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* خليه مرجع للأيقونات */
+.products-grid.list-view .image-container{
+    position: relative;
+}
+.products-grid.list-view .image-container .icons{
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 5;
+}
+.products-grid.list-view .icons button{
+    background: rgba(255,255,255,0.95);
+    border-radius: 50%;
+}
+.products-grid.list-view .image-container .icons{
+    display:none;
+}
+
+/* الكرت */
+.products-grid.list-view .product{
+    display: flex;
+    align-items: stretch; /* مهم */
+    gap: 20px;
+}
+.products-grid.list-view .product-content{
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* هذا اللي يرفع الزر */
+    gap: 12px;
+    flex: 1;
+}
+
+.products-grid.list-view .add-to-cart{
+    align-self: flex-start;
+    margin-top: 0;
+}
+
+/* الصورة يسار */
+.products-grid.list-view .image-container{
+    height: 300px;
+}
+
+.products-grid.list-view .image-container img{
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+/* نخفي الأيقونات فوق الصورة بالـ list view */
+.products-grid.list-view .image-container .icons{
+    display: none !important;
+}
+
+/* يمين التفاصيل */
+.products-grid.list-view .product h3,
+.products-grid.list-view .product p,
+.products-grid.list-view .add-to-cart{
+    margin: 0;
+}
+
+/* نعمل “panel” يمين زي المثال */
+.products-grid.list-view .product h3{
+    grid-column: 2;
+
+    padding: 60px 40px 0;
+    font-family: "Tajawal", sans-serif;
+    font-style: normal;
+    font-size: 26px;
+    align-self: center;
+    font-weight: 500;
+    color: #444;
+    text-align: left;
+}
+
+.products-grid.list-view .product p{
+    grid-column: 2;
+    padding: 14px 40px 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #4b6f78;
+    text-align: left;
+    align-content: center;
+}
+
+/* (اختياري) نجوم بسيطة لو ما عندك HTML للستار */
+.products-grid.list-view .product h3::after{
+    content: "★★★★★";
+    display: block;
+    margin-top: 12px;
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: #cfcfcf;
+}
+
+/* صف الأزرار تحت */
+.products-grid.list-view .add-to-cart{
+    grid-column: 2;
+    align-self: center;
+    justify-self: start;
+    margin: 38px 0 0 40px;
+    width: 170px;
+    height: 52px;
+    border-radius:300px;     /* زي الصورة */
+    font-size: 18px;
+}
+
+/* أيقونات القلب/العين جنب الزر (بنفس الستايل تبع الصورة) */
+.products-grid.list-view .product .list-actions{
+    grid-column: 2;
+    align-self: end;
+    justify-self: start;
+    margin: 38px 0 0 230px;
+    display: flex;
+    gap: 14px;
+}
+
+.products-grid.list-view .product .list-actions button{
+    width: 56px;
+    height: 52px;
+    border: 1px solid #e0e0e0;
+    background: transparent;
+    cursor: pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius: 0;
+}
+
+.products-grid.list-view .product .list-actions i{
+    font-size: 20px;
+    color: #6b6b6b;
+}
+
+/* Responsive */
+@media (max-width: 900px){
+    .products-grid.list-view .product{
+        grid-template-columns: 1fr;
+    }
+
+    .products-grid.list-view .product h3,
+    .products-grid.list-view .product p{
+        grid-column: 1;
+        padding: 18px 18px 0;
+    }
+
+    .products-grid.list-view .add-to-cart{
+        grid-column: 1;
+        margin: 18px 18px 0;
+    }
+
+    .products-grid.list-view .product .list-actions{
+        grid-column: 1;
+        margin: 14px 18px 18px;
+    }
+
+    .products-grid.list-view .image-container,
+    .products-grid.list-view .image-container img{
+        height: 260px;
+    }
+}
+/* موبايل: خلي منتجات الشوب 2 جنب بعض */
+@media (max-width: 650px){
+    .products-grid{
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 0 14px;
+    }
+
+    .products-grid .product{
+        max-width: 100%;
+    }
+
+    .products-grid .product img{
+        height: 160px;
+        object-fit: cover;
+    }
+}
+

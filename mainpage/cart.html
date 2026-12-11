@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>My Cart</title>
+
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="cart.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="cart-page">
+<div id="bg-wrap">
+
+    <div id="site-header"></div>
+
+    <main class="cart-container">
+
+        <section class="cart-items-section">
+            <h2>Shopping Cart</h2>
+
+            <div class="cart-header-row">
+                <span class="col-product">Product</span>
+                <span class="col-qty">Quantity</span>
+                <span class="col-total">Total</span>
+            </div>
+
+            <div id="cart-items"></div>
+        </section>
+
+        <!-- العمود اليمين: التوتال -->
+        <aside class="cart-summary-section">
+            <h3>Cart Totals</h3>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">0 ₪</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span class="delivery-note">Calculated at checkout</span>
+            </div>
+
+            <hr />
+
+            <div class="summary-row total-row">
+                <span>Total</span>
+                <span id="cart-total">0 ₪</span>
+            </div>
+            <button class="checkout-btn" id="go-checkout-btn">
+                Proceed to Checkout
+            </button>
+
+        </aside>
+
+    </main>
+
+    <section class="featured-products cart-top-sellers">
+        <h2>Top Sellers</h2>
+        <div class="products-grid" id="cart-top-sellers-grid"></div>
+    </section>
+
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+    <script src="shop-common.js"></script>
+    <script src="render.js"></script>
+
+    <script src="search.js"></script>
+    <script src="cart.js"></script>
+
+
+    <script src="categories.js"></script>
+    <script src="footer.js"></script>
+
+
+    <script>
+        async function renderCartTopSellers() {
+            const grid = document.getElementById("cart-top-sellers-grid");
+            if (!grid) return;
+
+            grid.innerHTML = "";
+
+            let products = [];
+            try {
+                products = await fetchProductsFromDB();
+            } catch (e) {
+                console.error("Failed to load products:", e);
+                return;
+            }
+
+            products
+                .filter(p => Number(p.is_top_seller) === 1)
+                .forEach(p => {
+                    const card = createProductCard(p);
+                    grid.appendChild(card);
+                });
+
+            if (typeof syncAllFavIcons === "function") syncAllFavIcons();
+            if (typeof updateCartBadge === "function") updateCartBadge();
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCartTopSellers();
+        });
+        document.addEventListener("DOMContentLoaded", () => {
+            const btn = document.getElementById("go-checkout-btn");
+            if (!btn) return;
+
+            btn.addEventListener("click", () => {
+                const cart = loadCart?.() || [];
+
+                if (!cart.length) {
+                    alert("Your cart is empty");
+                    return;
+                }
+
+
+                window.location.href = "checkout.html";
+            });
+        });
+
+    </script>
+</div>
+</body>
+</html>

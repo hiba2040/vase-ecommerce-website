@@ -1,0 +1,13 @@
+# Local IDE settings
+.idea/
+.vscode/
+# Secrets
+smtp_config.local.php
+.env
+.env.*
+!.env.example
+# Local backups and logs
+*.log
+*.bak
+.DS_Store
+Thumbs.db

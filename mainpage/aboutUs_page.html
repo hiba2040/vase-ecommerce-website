@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+
+    <title>Vase</title>
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="aboutUs_page.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body>
+
+
+<div id="loading-screen">
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
+
+
+
+<div id="main-content">
+    <div id="bg-wrap">
+        <div id="site-header"></div>
+    <section class="vase-section">
+        <div class="letters-container">
+
+            <div class="letter-card" style="background-image:url('imag/8.jpg');">
+                <span class="outline-letter">V</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/10.jpg');">
+                <span class="outline-letter">A</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/12.jpg');">
+                <span class="outline-letter">S</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/WhatsApp Image 2025-12-01 at 19.44.55_d4609590.jpg');">
+                <span class="outline-letter">E</span>
+            </div>
+
+        </div>
+    </section>
+    <section class="about-row">
+
+        <div class="about-card">
+            <h2>About Us</h2>
+            <p>
+                Welcome to <span class="brand-name">Vase</span>, a home accessories store that brings beauty and warmth
+                to your space. We carefully select modern and elegant décor pieces that match every style.
+            </p>
+            <p>
+                Our mission is to offer high-quality products, affordable prices, and a smooth shopping experience.
+                Make your home feel uniquely yours with our curated collection.
+            </p>
+        </div>
+
+        <div class="about-card">
+            <h2>What We Offer</h2>
+            <ul>
+                <li>Vases and table décor</li>
+                <li>Candles and candle stands</li>
+                <li>Wall frames and artwork</li>
+                <li>Baskets and organizers</li>
+            </ul>
+        </div>
+
+        <div class="about-card">
+            <h2>Why Choose Us</h2>
+            <ul>
+                <li>Modern and elegant designs</li>
+                <li>High-quality products</li>
+                <li>Affordable prices</li>
+                <li>Fast and easy shopping experience</li>
+            </ul>
+        </div>
+
+    </section>
+        <div id="site-footer"></div>
+    </div>
+
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+
+
+    <script src="shop-common.js"></script>
+    <script src="render.js"></script>
+    <script src="api-products.js"></script>
+    <script src="search.js"></script>
+    <script src="footer.js"></script>
+
+    <script>
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                const loader = document.getElementById("loading-screen");
+                loader.classList.add("slide-down");
+                setTimeout(() => {
+                    loader.style.display = "none";
+                    document.getElementById("main-content").style.display = "block";
+
+
+                    document.body.classList.add("start-about-anim");
+
+                }, 1000);
+            }, 1500);
+        });
+
+    </script>
+</div>
+</body>
+</html>
+

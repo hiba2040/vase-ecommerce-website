@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Product Details</title>
+
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="signup.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+<div id="bg-wrap">
+    <div id="site-header"></div>
+
+    <div class="product-page">
+
+        <!-- اليسار: الصور -->
+        <div class="product-gallery">
+            <div class="thumbs" id="thumbs"></div>
+
+            <div class="main-image">
+                <img id="main-img" src="" alt="">
+            </div>
+        </div>
+
+        <!-- اليمين: التفاصيل -->
+        <div class="product-details">
+            <h1 id="product-title"></h1>
+            <p class="price" id="product-price"></p>
+
+            <!-- بلوك الوصف -->
+            <div class="detail-section">
+                <p class="short-desc" id="product-desc">
+                    Lorem ipsum placeholder description for this product.
+                </p>
+            </div>
+
+            <!-- بلوك الكمية و التوتال -->
+            <div class="detail-section">
+                <label class="field-label">Quantity:</label>
+
+                <div class="quantity-row">
+                    <div class="qty-controls">
+                        <button class="qty-btn" data-change="-1">-</button>
+                        <input type="text" id="qty-input" value="1"
+                               inputmode="numeric" pattern="[0-9]*">
+                        <button class="qty-btn" data-change="1">+</button>
+                    </div>
+                </div>
+
+                <p class="total">Total: <span id="total-price"></span></p>
+            </div>
+
+            <!-- المفضلة + إضافة للسلة -->
+            <div class="actions-row">
+                <button id="fav-btn" class="fav-btn" type="button">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+
+                <button id="add-to-cart-btn" class="primary-btn">
+                    Add to Cart
+                </button>
+                <div id="soldOutBadge" class="soldout-badge" style="display:none;">Sold Out</div>
+
+
+            </div>
+        </div>
+
+    </div>
+    <section class="reviews-section" id="reviewsSection">
+        <div class="reviews-head">
+            <h2>Ratings & Reviews</h2>
+            <div class="reviews-summary">
+                <span class="avg"><b id="avgRating">0.0</b> / 5</span>
+                <span class="count">(<b id="reviewsCount">0</b>)</span>
+            </div>
+        </div>
+
+        <div id="loginRequiredBox" class="reviews-login" style="display:none;">
+            <p>log in to add a review</p>
+            <button id="goLoginBtn" type="button">Log in</button>
+        </div>
+
+        <form id="reviewForm" class="review-form" style="display:none;">
+
+        <div class="star-row" id="starPicker" data-value="0">
+                <button type="button" class="star" data-star="1">★</button>
+                <button type="button" class="star" data-star="2">★</button>
+                <button type="button" class="star" data-star="3">★</button>
+                <button type="button" class="star" data-star="4">★</button>
+                <button type="button" class="star" data-star="5">★</button>
+                <span id="starHint" class="star-hint">Select rating</span>
+            </div>
+
+            <textarea id="reviewText" placeholder="write a comment..." rows="3"></textarea>
+
+            <div class="review-actions">
+                <button id="submitReviewBtn" type="submit">Post Review</button>
+
+                <span id="formNote"></span>
+            </div>
+        </form>
+
+        <div id="reviewsList" class="reviews-list"></div>
+    </section>
+
+    <!-- ================== RELATED PRODUCTS ================== -->
+    <section class="featured-products related-section">
+        <h2>Related Products</h2>
+        <div class="products-grid" id="related-products"></div>
+    </section>
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+
+    <script src="shop-common.js"></script>
+    <script src="render.js"></script>
+
+    <script src="products.js"></script>   <!-- ✅ صفحة المنتج نفسها -->
+
+    <script src="search.js"></script>
+    <script src="footer.js"></script>
+
+
+
+    <script src="product_reviews.js"></script>
+    <div id="cart-toast" class="cart-toast">
+        Added successfully ✓
+    </div>
+
+
+
+
+    <div id="site-footer"></div>
+    <script src="footer.js"></script>
+</div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
+<body class="checkout-page">
+<div id="bg-wrap">
+
+    <div id="site-header"></div>
+
+    <main class="checkout-wrapper">
+
+        <section class="billing-section">
+            <h2>Billing Details</h2>
+
+            <form id="checkout-form">
+                <div class="two-cols">
+                    <div class="form-group">
+                        <label>First name *</label>
+                        <input type="text" name="first_name" id="first_name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last name *</label>
+                        <input type="text" name="last_name" id="last_name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Country *</label>
+                    <input type="text" name="country" id="country" value="Palestinian Territory" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Town / City *</label>
+                    <input id="city-input" name="city" type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Address *</label>
+                    <textarea rows="3" name="address" id="address" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone *</label>
+                    <input type="tel" name="phone" id="phone" required>
+                </div>
+
+                <!-- ثابت عندك Cash on delivery -->
+                <input type="hidden" name="payment_method" value="cash">
+            </form>
+
+        </section>
+
+
+        <aside class="order-summary-section">
+            <h2>Your Order</h2>
+
+            <table class="order-table">
+                <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Subtotal</th>
+                </tr>
+                </thead>
+                <tbody id="order-items">
+
+                </tbody>
+                <tfoot>
+                <tr>
+                    <th>Subtotal</th>
+                    <td id="order-subtotal">0 ₪</td>
+                </tr>
+                <tr>
+                    <th>Town / City</th>
+                    <td id="order-city">—</td>
+                </tr>
+                <tr>
+                    <th>Total</th>
+                    <td id="order-total">0 ₪</td>
+                </tr>
+                </tfoot>
+            </table>
+
+            <div class="payment-box">
+                <h3>Cash on delivery</h3>
+                <p>Pay with cash upon delivery.</p>
+            </div>
+
+            <button type="submit" form="checkout-form" class="place-order-btn">
+                Place Order
+            </button>
+        </aside>
+    </main>
+
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+    <script src="shop-common.js"></script>
+    <script src="api-products.js"></script>
+    <script src="checkout.js"></script>
+    <script src="search.js"></script>
+    <script src="footer.js"></script>
+
+
+</div>
+</body>
+</html>

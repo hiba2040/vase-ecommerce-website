@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>My Favorites</title>
+
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="favorite-page">
+<div id="bg-wrap">
+    <div id="site-header"></div>
+
+    <section class="featured-products">
+        <h2>My Favorites</h2>
+        <div class="products-grid" id="fav-products"></div>
+    </section>
+
+    <section class="featured-products fav-top-sellers">
+        <h2>Top Sellers</h2>
+        <div class="products-grid" id="fav-top-sellers-grid"></div>
+    </section>
+
+    <div id="site-footer"></div>
+</div>
+<script src="header1.js"></script>
+<script src="signup.js"></script>
+
+
+<script src="shop-common.js"></script>
+<script src="render.js"></script>
+<script src="search.js"></script>
+<script src="api-products.js"></script>
+ <!-- ملف خاص للفيفورت -->
+<script src="footer.js"></script>
+
+<script>
+    function loadFavIds() {
+        return JSON.parse(localStorage.getItem("favorites_ids") || "[]");
+    }
+
+    function createCardDB(p) {
+        const hover = (p.gallery && p.gallery[1]) ? p.gallery[1] : p.main_image;
+
+        const card = document.createElement("div");
+        card.className = "product";
+        card.dataset.id = p.id;
+
+        const heartClass = loadFavIds().includes(Number(p.id)) ? "fa-solid" : "fa-regular";
+
+        card.innerHTML = `
+      <div class="image-container">
+        <img src="${p.main_image}" alt="${p.title}" class="main-img">
+        <img src="${hover}" alt="${p.title}" class="hover-img">
+
+        <div class="icons">
+          <button class="icon-cart" type="button"><i class="fa fa-shopping-cart"></i></button>
+          <button class="icon-fav" type="button"><i class="${heartClass} fa-heart"></i></button>
+          <button class="view-btn" type="button"><i class="fa fa-eye"></i></button>
+        </div>
+      </div>
+
+      <h3>${p.title}</h3>
+      <p>$${Number(p.price).toFixed(2)}</p>
+      <button class="add-to-cart" type="button">Add to Cart</button>
+    `;
+
+        // View
+        card.querySelector(".view-btn").addEventListener("click", () => {
+            window.location.href = `product.html?id=${p.id}`;
+        });
+
+        // Cart
+        const doAdd = () => {
+            if (typeof addToCartById === "function") addToCartById(p.id, 1);
+            if (typeof updateCartBadge === "function") updateCartBadge();
+        };
+        card.querySelector(".icon-cart").addEventListener("click", doAdd);
+        card.querySelector(".add-to-cart").addEventListener("click", doAdd);
+
+
+        card.querySelector(".icon-fav").addEventListener("click", () => {
+            if (typeof toggleFav !== "function") return;
+
+            const nowFav = toggleFav(p.id); // لازم ترجع true/false
+            if (typeof syncAllFavIcons === "function") syncAllFavIcons();
+
+            const favGrid = document.getElementById("fav-products");
+            const inFavSection = card.closest("#fav-products") !== null;
+            const inTopSection = card.closest("#fav-top-sellers-grid") !== null;
+
+
+            if (inFavSection && !nowFav) {
+                card.remove();
+
+                if (favGrid && favGrid.querySelectorAll(".product").length === 0) {
+                    favGrid.innerHTML = `
+            <div class="fav-empty-box">
+              You don't have any favorite products yet 💙
+            </div>
+          `;
+                }
+                return;
+            }
+
+
+            if (inTopSection && nowFav && favGrid) {
+
+                if (favGrid.querySelector(".fav-empty-box")) favGrid.innerHTML = "";
+
+
+                const exists = favGrid.querySelector(`.product[data-id="${p.id}"]`);
+
+                if (!exists) {
+          favGrid.prepend(createCardDB(p));
+          if (typeof syncAllFavIcons === "function") syncAllFavIcons();
+        }
+      }
+    });
+
+    return card;
+  }
+
+  document.addEventListener("DOMContentLoaded", async () => {
+    const favGrid = document.getElementById("fav-products");
+    const topGrid = document.getElementById("fav-top-sellers-grid");
+    if (!favGrid || !topGrid) return;
+
+    const products = await fetchProductsFromDB(); // من api-products.js
+
+    // ===== Favorites =====
+    const favIds = loadFavIds();
+    const favProducts = products.filter(p => favIds.includes(Number(p.id)));
+
+    favGrid.innerHTML = "";
+    if (!favProducts.length) {
+      favGrid.innerHTML = `
+                <div class="fav-empty-box">
+                    You don't have any favorite products yet 💙
+                </div>
+                    `;
+    } else {
+      favProducts.forEach(p => favGrid.appendChild(createCardDB(p)));
+    }
+
+
+    topGrid.innerHTML = "";
+    products
+      .filter(p => Number(p.is_top_seller) === 1)
+      .forEach(p => topGrid.appendChild(createCardDB(p)));
+
+    if (typeof updateCartBadge === "function") updateCartBadge();
+    if (typeof syncAllFavIcons === "function") syncAllFavIcons();
+  });
+</script>
+
+
+
+</body>
+</html>

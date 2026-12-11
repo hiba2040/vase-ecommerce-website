@@ -1,0 +1,60 @@
+
+.favorite-page {
+    min-height: 100vh;
+
+}
+
+
+.favorite-page .products-grid {
+    margin-top: 40px;
+    gap: 30px;
+}
+
+.favorite-page .products-grid.empty-fav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.fav-empty-box {
+    width: fit-content;
+    max-width: 600px;
+    padding: 25px 35px;
+    margin: 40px auto;
+    text-align: center;
+
+    background-color: rgb(231 231 231 / 0%);
+    border: 2px solid rgba(4, 82, 135, 0.3);
+    border-radius: 20px;
+
+    font-size: 20px;
+    color: #045287;
+    backdrop-filter: blur(4px);
+}
+
+.favorite-page #bg-wrap {
+    min-height: 100vh !important;
+}
+
+.cart-top-sellers {
+    margin-top: 60px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(4, 82, 135, 0.15);
+}
+
+
+.cart-top-sellers h2 {
+    text-align: center;
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-size: 2.2rem;
+    color: rgb(57 136 153 / 85%);
+    margin-bottom: 25px;
+}
+
+
+.cart-top-sellers .products-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    gap: 25px;
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Shop</title>
+
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="product.css">
+    <link rel="stylesheet" href="favorite.css">
+    <link rel="stylesheet" href="signup.css">
+    <link rel="stylesheet" href="checkout.css">
+    <link rel="stylesheet" href="shop.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+   <!-- لو حابة نفس المسافات -->
+</head>
+<body class="shop-page">
+<div id="bg-wrap">
+    <div id="site-header"></div>
+    <section class="featured-products shop-products">
+        <!-- ===== SHOP TOOLBAR ===== -->
+        <div class="shop-toolbar">
+
+            <!-- LEFT: PRICE RANGE (inline) -->
+            <div class="toolbar-left">
+
+
+                <!-- هنا بيظهر chip + clear -->
+                <div class="price-inline">
+                    <span class="price-label">PRICE</span>
+
+                    <div class="price-range-row">
+
+                        <div class="range-sliders">
+                            <div class="range-fill" id="rangeFill"></div>
+                            <input type="range" id="minRange" step="1">
+                            <input type="range" id="maxRange" step="1">
+                        </div>
+
+
+                        <div class="range-values">
+                            <span>Range:</span>
+                            <span id="minVal">0</span> ₪ — <span id="maxVal">0</span> ₪
+                        </div>
+
+                        <button type="button" id="applyPrice" class="range-filter-btn">
+                            Filter
+                        </button>
+
+                    </div>
+                </div>
+
+                <div id="activeFilters" class="active-filters"></div>
+
+            </div>
+
+            <div class="toolbar-right">
+                <select id="sort-select" class="sort-select">
+                    <option value="default">Default sorting</option>
+                    <option value="price-asc">Sort by price: low to high</option>
+                    <option value="price-desc">Sort by price: high to low</option>
+                    <option value="title-asc">Sort by name: A → Z</option>
+                    <option value="title-desc">Sort by name: Z → A</option>
+                </select>
+
+                <!-- (اختياري) ازرار تغيير العرض مثل اللي عندك -->
+                <button class="view-btn-icon" id="gridViewBtn" type="button">▦</button>
+                <button class="view-btn-icon" id="listViewBtn" type="button">≡</button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="featured-products shop-products">
+        <h2 id="shop-title">Shop</h2>
+        <div class="products-grid" id="shop-products-grid"></div>
+    </section>
+    <div id="site-footer"></div>
+
+</div>
+<script src="header1.js"></script>
+<script src="signup.js"></script>
+
+<script src="shop-common.js"></script>
+<script src="render.js"></script>
+
+<script src="shop.js"></script>     <!-- ✅ هذا اللي ناقص -->
+
+<script src="search.js"></script>
+<script src="categories.js"></script>
+<script src="footer.js"></script>
+
+</body>
+</html>

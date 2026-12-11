@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mainpage.css">
+    <title>Vase</title>
+
+</head>
+<body>
+
+
+<div id="loading-screen">
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
+
+
+<div id="main-content">
+    <header>
+
+            <div class="logo">Vase</div>
+
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="icons">
+                <img src="imag/searchicon.jpg" alt="Search" class="icon">
+                <img src="imag/personalicon.jpg" alt="User" class="icon">
+                <img src="imag/favicon.jpg" alt="Favorites" class="icon">
+                <img src="imag/shoppingicon.gif" alt="Cart" class="icon">
+            </div>
+</header>
+    <section class="hero">
+        <img src="imag/try3.png" alt="Decor">
+        <div class="text-overlay"> A touch of elegance for every home.</div>
+    </section>
+    <div class="categories">
+        <div class="category">
+            <img src="https://www.dialashome.com/wp-content/uploads/2025/01/bedroom.png" alt="Bedding">
+            <div class="overlay">
+                <h3>Bedding</h3>
+                <a href="#">View More</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="https://www.dialashome.com/wp-content/uploads/2025/01/bathroom.png" alt="Bath">
+            <div class="overlay">
+                <h3>Bath</h3>
+                <a href="#">View More</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="https://www.dialashome.com/wp-content/uploads/2025/01/kitchen-1.png" alt="Kitchen">
+            <div class="overlay">
+                <h3>Kitchen</h3>
+                <a href="#">View More</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="imag/decor.png" alt="Decor Art">
+            <div class="overlay">
+                <h3>Decor Art</h3>
+                <a href="#">View More</a>
+            </div>
+        </div>
+
+        <div class="category">
+            <img src="https://www.dialashome.com/wp-content/uploads/2025/01/table-1.png" alt="Table">
+            <div class="overlay">
+                <h3>Table</h3>
+                <a href="#">View More</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>© 2025 Vase. All Rights Reserved.</p>
+    </footer>
+</div>
+
+<script>
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            const loader = document.getElementById("loading-screen");
+            loader.classList.add("slide-down");
+            setTimeout(() => {
+                loader.style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+            }, 1000);
+        }, 3000);
+    });
+</script>
+
+</body>
+</html>

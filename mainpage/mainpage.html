@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="mainpage.css">
+    <link rel="stylesheet" href="signup.css">
+    <title>Vase</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="mainpage.js" defer></script>
+    <script src="signup.js" defer></script>
+
+</head>
+
+<body>
+
+<div id="loading-screen">
+    <div class="dots">
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+    </div>
+</div>
+<div id="bg-wrap">
+    <div id="site-header"></div>
+    <div id="main-content">
+
+    <section class="vase-section">
+        <div class="letters-container">
+
+            <div class="letter-card" style="background-image:url('imag/8.jpg');">
+                <span class="outline-letter">V</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/10.jpg');">
+                <span class="outline-letter">A</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/12.jpg');">
+                <span class="outline-letter">S</span>
+            </div>
+
+            <div class="letter-card" style="background-image:url('imag/WhatsApp Image 2025-12-01 at 19.44.55_d4609590.jpg');">
+                <span class="outline-letter">E</span>
+            </div>
+
+        </div>
+    </section>
+
+    <div class="categories-wrapper">
+        <div class="categories">
+            <button class="scroll-btn left">
+                <img src="imag/left_arrow.jpg" alt="Left">
+            </button>
+
+            <div class="category">
+                <img src="imag/cauches.png" alt="">
+                <div class="label">Couches</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=couches" class="view-btn">View More</a>
+                </div>
+            </div>
+
+            <div class="category">
+                <img src="https://www.dialashome.com/wp-content/uploads/2025/01/bedroom.png" alt="Bedding">
+                <div class="label">Bedding</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=bedding" class="view-btn">View More</a>
+                </div>
+            </div>
+
+            <div class="category">
+                <img src="https://www.dialashome.com/wp-content/uploads/2025/01/bathroom.png" alt="Bath">
+                <div class="label">Bath</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=bath" class="view-btn">View More</a>
+                </div>
+            </div>
+
+            <div class="category">
+                <img src="https://www.dialashome.com/wp-content/uploads/2025/01/kitchen-1.png" alt="Kitchen">
+                <div class="label">Kitchen</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=kitchen" class="view-btn">View More</a>
+                </div>
+            </div>
+
+
+            <div class="category">
+                <img src="imag/decor.png" alt="Decor Art">
+                <div class="label">Decor Art</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=decor" class="view-btn">View More</a>
+                </div>
+            </div>
+            <div class="category">
+                <img src="https://www.dialashome.com/wp-content/uploads/2025/01/table-1.png" alt="Table">
+                <div class="label">Table</div>
+                <div class="overlay">
+                    <a href="shop.html?cat=table" class="view-btn">View More</a>
+                </div>
+            </div>
+
+        <button class="scroll-btn right">
+            <img src="imag/right_arrow.jpg" alt="Right">
+        </button>
+    </div>
+    </div>
+        <section class="our-products" id="our-products1">
+            <h2>Our Products</h2>
+
+            <p class="our-products-text">
+                Discover a curated selection of elegant home decor to elevate your space.
+            </p>
+
+            <div class="our-products-buttons">
+                <button class="our-btn active" data-filter="all">All Products</button>
+                <button class="our-btn" data-filter="decor">Decorative Accessories</button>
+                <button class="our-btn" data-filter="table">Tableware</button>
+                <button class="our-btn" data-filter="bath">Bedding & Bath</button>
+                <button class="our-btn" data-filter="kitchen">Kitchen Essentials</button>
+            </div>
+
+
+            <div class="our-products-grid" id="our-products-grid"></div>
+        </section>
+
+
+
+    <!-- Recent Products -->
+    <section class="featured-products">
+        <h2>Recent Products</h2>
+        <div class="products-grid" id="recent-products"></div>
+    </section>
+
+    <!-- Top Sellers -->
+    <section class="featured-products">
+        <h2>Top Sellers</h2>
+        <div class="products-grid" id="top-sellers"></div>
+    </section>
+    </div>
+    <div id="site-footer"></div>
+    <script src="header1.js"></script>
+    <script src="signup.js"></script>
+    <script src="search.js"></script>
+
+    <script src="shop-common.js"></script>
+
+
+    <script src="mainpage.js"></script>
+
+    <script src="categories.js"></script>
+
+    <script src="render.js"></script>
+
+    <script src="footer.js"></script>
+
+    <script src="header1.js"></script>
+
+    <script src="render.js"></script>
+    <script src="search.js"></script>
+
+    <script src="shop.js"></script>
+
+    <script>
+
+    window.addEventListener("load", () => {
+        setTimeout(() => {
+            const loader = document.getElementById("loading-screen");
+            loader.classList.add("slide-down");
+            setTimeout(() => {
+                loader.style.display = "none";
+                document.getElementById("main-content").style.display = "block";
+            }, 1000);
+        }, 3000);
+    });
+    document.addEventListener("DOMContentLoaded", () => {
+
+        function initCategoryCards() {
+            const catCards = document.querySelectorAll(".category");
+
+            catCards.forEach(card => {
+                const cat = card.dataset.category;
+                if (!cat) return;
+
+                card.addEventListener("click", () => {
+                    window.location.href = `shop.html?cat=${encodeURIComponent(cat)}`;
+                });
+
+                const viewBtn = card.querySelector(".view-btn");
+                if (viewBtn) {
+                    viewBtn.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        window.location.href = `shop.html?cat=${encodeURIComponent(cat)}`;
+                    });
+                }
+            });
+        }
+
+
+        setTimeout(initCategoryCards, 50);
+    });
+
+</script>
+
+<script src="mainpage.js"></script>
+<div class="dropdown-overlay"></div>
+<div id="auth-popup" class="auth-overlay">
+    <div class="auth-popup-inner auth-root">
+        <span class="close-auth">&times;</span>
+
+        <div class="container">
+            <div class="curved-shape"></div>
+            <div class="curved-shape2"></div>
+
+            <div class="form-box Login">
+                <h2 class="animation" style="--D:0; --S:21">Login</h2>
+                <form action="#">
+                    <div class="input-box animation" style="--D:1; --S:22">
+                        <input type="text" required>
+                        <label>Username</label>
+                        <box-icon type='solid' name='user' color="gray"></box-icon>
+                    </div>
+
+                    <div class="input-box animation" style="--D:2; --S:23">
+                        <input type="password" required>
+                        <label>Password</label>
+                        <box-icon name='lock-alt' type='solid' color="gray"></box-icon>
+                    </div>
+
+                    <div class="input-box animation" style="--D:3; --S:24">
+                        <button class="btn" type="submit">Login</button>
+                    </div>
+
+                    <div class="regi-link animation" style="--D:4; --S:25">
+                        <p>Don't have an account? <br>
+                            <a href="#" class="SignUpLink">Sign Up</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="info-content Login">
+                <h2 class="animation" style="--D:0; --S:20">WELCOME BACK!</h2>
+                <p class="animation" style="--D:1; --S:21">
+                    We are happy to have you with us again. If you need anything, we are here to help.
+                </p>
+            </div>
+
+            <div class="form-box Register">
+                <h2 class="animation" style="--li:17; --S:0">Register</h2>
+                <form action="#">
+                    <div class="input-box animation" style="--li:18; --S:1">
+                        <input type="text" required>
+                        <label>Username</label>
+                        <box-icon type='solid' name='user' color="gray"></box-icon>
+                    </div>
+
+                    <div class="input-box animation" style="--li:19; --S:2">
+                        <input type="email" required>
+                        <label>Email</label>
+                        <box-icon name='envelope' type='solid' color="gray"></box-icon>
+                    </div>
+
+                    <div class="input-box animation" style="--li:19; --S:3">
+                        <input type="password" required>
+                        <label>Password</label>
+                        <box-icon name='lock-alt' type='solid' color="gray"></box-icon>
+                    </div>
+
+                    <div class="input-box animation" style="--li:20; --S:4">
+                        <button class="btn" type="submit">Register</button>
+                    </div>
+
+                    <div class="regi-link animation" style="--li:21; --S:5">
+                        <p>Already have an account? <br>
+                            <a href="#" class="SignInLink">Sign In</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+
+            <div class="info-content Register">
+                <h2 class="animation" style="--li:17; --S:0">WELCOME!</h2>
+                <p class="animation" style="--li:18; --S:1">
+                    We’re delighted to have you here. If you need any assistance, feel free to reach out.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
+
+

@@ -1,0 +1,364 @@
+/* الخلفية الغامقة ورا البوب أب */
+.auth-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgb(0 0 0 / 56%);
+    display: none;              /* بتصير flex في الـ JS لما نفتحه */
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+}
+
+.auth-popup-inner {
+    position: relative;
+    width: 757px;
+    max-width: 95%;
+}
+
+
+.close-auth {
+    position: absolute;
+    top: 18px;
+    right: 26px;
+    color: #1f2e35;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+
+.auth-root * {
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+    color: #1f2e35;
+}
+
+
+.auth-root .container {
+    position: relative;
+    width: 750px;
+    height: 450px;
+    background: #cde1e6;                 /* بدل الأسود */
+    border-radius: 24px;
+    border: 2px solid #ffffff;           /* بدل البرتقالي */
+    box-shadow: 0 0 35px rgba(0,0,0,0.25);
+    overflow: hidden;
+}
+
+/* ---------- FORM BOXES ---------- */
+
+.auth-root .container .form-box {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+
+.auth-root .container .form-box.Login {
+    left: 0;
+    padding: 0 40px;
+}
+
+.auth-root .container .form-box.Login .animation {
+    transform: translateX(0%);
+    transition: .7s;
+    opacity: 1;
+    transition-delay: calc(.1s * var(--S));
+}
+
+.auth-root .container.active .form-box.Login .animation {
+    transform: translateX(-120%);
+    opacity: 0;
+    transition-delay: calc(.1s * var(--D));
+}
+
+
+.auth-root .container .form-box.Register {
+    right: 0;
+    padding: 0 60px;
+}
+
+.auth-root .container .form-box.Register .animation {
+    transform: translateX(120%);
+    transition: .7s ease;
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.1s * var(--S));
+}
+
+.auth-root .container.active .form-box.Register .animation {
+    transform: translateX(0%);
+    opacity: 1;
+    filter: blur(0px);
+    transition-delay: calc(.1s * var(--li));
+}
+
+
+.auth-root .container .form-box h2 {
+    font-size: 32px;
+    text-align: center;
+}
+
+
+.auth-root .container .input-box {
+    position: relative;
+    width: 100%;
+    height: 50px;
+    margin-top: 25px;
+}
+
+.auth-root .container .input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-bottom: 2px solid rgba(0,0,0,0.5);   /* خط غامق شوي */
+    padding-right: 23px;
+    transition: .5s;
+}
+
+.auth-root .container .input-box input:focus,
+.auth-root .container .input-box input:valid {
+    border-bottom: 2px solid #ffffff;          /* بدل البرتقالي */
+}
+
+.auth-root .container .input-box label {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 16px;
+    transition: .5s;
+}
+
+.auth-root .container .input-box input:focus ~ label,
+.auth-root .container .input-box input:valid ~ label {
+    top: -5px;
+    color: #1f2e35;   /* خلتها غامقة عشان تضل واضحة */
+}
+
+.auth-root .container .input-box box-icon {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    transition: .5s;
+    color: #1f2e35;
+}
+
+.auth-root .container .input-box input:focus ~ box-icon,
+.auth-root .container .input-box input:valid ~ box-icon {
+    color: #ffffff;    /* بدل البرتقالي */
+}
+
+/* ---------- BUTTON ---------- */
+
+.auth-root .container .btn {
+    position: relative;
+    width: 100%;
+    height: 45px;
+    background: #ffffff;               /* زر أبيض */
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    border: 2px solid #ffffff;
+    overflow: hidden;
+    z-index: 1;
+    color: #1f2e35;
+}
+
+.auth-root .container .btn::before {
+    content: "";
+    position: absolute;
+    height: 300%;
+    width: 100%;
+    background: linear-gradient(#ffffff, #cde1e6, #ffffff); /* أبيض + أزرق فاتح */
+    top: -100%;
+    left: 0;
+    z-index: -1;
+    transition: .5s;
+}
+
+.auth-root .container .btn:hover::before {
+    top: 0;
+}
+
+/* روابط SignUp / SignIn */
+.auth-root .container .regi-link {
+    font-size: 14px;
+    text-align: center;
+    margin: 20px 0 10px;
+}
+
+.auth-root .container .regi-link a {
+    text-decoration: none;
+    color: #1f2e35;
+    font-weight: 600;
+}
+
+.auth-root .container .regi-link a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- INFO TEXT (الجهة اليمين) ---------- */
+
+.auth-root .container .info-content {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.auth-root .container .info-content.Login {
+    right: 0;
+    text-align: right;
+    padding: 0 40px 60px 150px;
+}
+
+.auth-root .container .info-content.Login .animation {
+    transform: translateX(0);
+    transition: .7s ease;
+    transition-delay: calc(.1s * var(--S));
+    opacity: 1;
+    filter: blur(0px);
+}
+
+.auth-root .container.active .info-content.Login .animation {
+    transform: translateX(120%);
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.1s * var(--D));
+}
+
+.auth-root .container .info-content.Register {
+    left: 0;
+    text-align: left;
+    padding: 0 150px 60px 38px;
+    pointer-events: none;
+}
+
+.auth-root .container .info-content.Register .animation {
+    transform: translateX(-120%);
+    transition: .7s ease;
+    opacity: 0;
+    filter: blur(10px);
+    transition-delay: calc(.1s * var(--S));
+}
+
+.auth-root .container.active .info-content.Register .animation {
+    transform: translateX(0%);
+    opacity: 1;
+    filter: blur(0);
+    transition-delay: calc(.1s * var(--li));
+}
+
+.auth-root .container .info-content h2 {
+    text-transform: uppercase;
+    font-size: 36px;
+    line-height: 1.3;
+}
+
+.auth-root .container .info-content p {
+    font-size: 16px;
+}
+
+/* ---------- الـ CURVED SHAPES ---------- */
+
+.auth-root .container .curved-shape {
+    position: absolute;
+    right: 0;
+    top: -5px;
+    height: 600px;
+    width: 850px;
+    background: linear-gradient(120deg, #ffffff, #cde1e6);
+    transform: rotate(10deg) skewY(40deg);
+    transform-origin: bottom right;
+    transition: 1.5s ease;
+    transition-delay: 1.6s;
+}
+
+.auth-root .container.active .curved-shape {
+    transform: rotate(0deg) skewY(0deg);
+    transition-delay: .5s;
+}
+
+.auth-root .container .curved-shape2 {
+    position: absolute;
+    left: 250px;
+    top: 100%;
+    height: 700px;
+    width: 850px;
+    background: #cde1e6;
+    border-top: 3px solid #ffffff;
+    transform-origin: bottom left;
+    transition: 1.5s ease;
+    transition-delay: .5s;
+}
+
+.auth-root .container.active .curved-shape2 {
+    transform: rotate(-11deg) skewY(-41deg);
+    transition-delay: 1.2s;
+}
+#auth-popup{
+    position: fixed;
+    inset: 0;
+    z-index: 99999;       /* أهم سطر */
+}
+
+#auth-popup .auth-popup-inner,
+#auth-popup .container{
+    pointer-events: auto;
+}
+
+.dropdown-overlay{
+    z-index: 1;           /* خليها أقل من popup */
+}
+/* ===== Forgot / Reset additions ===== */
+
+/* خلي code-box و reset-box لما يبينوا يعملوا ظهور ناعم */
+.auth-root .form-box.Forgot .code-box,
+.auth-root .form-box.Forgot .reset-box {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: .35s ease;
+}
+
+/* لما الـ JS يغير display:block، اضافة كلاس .show تخلي الأنيميشن يشتغل */
+.auth-root .form-box.Forgot .code-box.show,
+.auth-root .form-box.Forgot .reset-box.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ستايل صغير لرسالة النجاح اللي عندك */
+.auth-root .form-box.Forgot .success-message {
+    background: rgba(255,255,255,0.75);
+    border: 1px solid #ffffff;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* (اختياري) رسالة خطأ لو بدك */
+.auth-root .form-box.Forgot .error-message {
+    background: rgba(255, 120, 120, 0.18);
+    border: 1px solid rgba(255, 120, 120, 0.35);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-align: center;
+    margin-top: 10px;
+}
